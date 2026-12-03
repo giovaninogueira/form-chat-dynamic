@@ -1,0 +1,56 @@
+{
+  "name": "Pergunta coberta pela FAQ, pergunta sem fonte (não sabe + humano) e dúvida sobre a pergunta atual",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "user": "oi",
+      "expect": {
+        "kind": "question",
+        "contains": "Oi! Tudo bem?"
+      }
+    },
+    {
+      "user": "oq devo responder?",
+      "expect": {
+        "kind": "help",
+        "unchanged": true,
+        "contains": [
+          "Estou pedindo estes dados",
+          "Nome da campanha: Usamos o nome",
+          "Exemplo: Verão Solar 2027"
+        ],
+        "not_contains": "Não tenho essa informação"
+      }
+    },
+    {
+      "user": "qual o prazo de análise?",
+      "expect": {
+        "kind": "help",
+        "intent": "ask_other",
+        "unchanged": true,
+        "contains": [
+          "2 dias úteis",
+          "Nome da campanha"
+        ]
+      }
+    },
+    {
+      "user": "vocês aceitam pagamento em bitcoin?",
+      "expect": {
+        "kind": "help",
+        "unchanged": true,
+        "contains": [
+          "Não tenho essa informação",
+          "atendente humano"
+        ]
+      }
+    },
+    {
+      "user": "como falo com um atendente?",
+      "expect": {
+        "kind": "help",
+        "contains": "0800"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1641 @@
+{
+  "id": "credito-empresarial",
+  "title": "Solicitação de crédito",
+  "version": "1.0.0",
+  "welcome": "Olá! Vou conduzir sua solicitação de crédito. Responda do seu jeito; se tiver dúvida sobre qualquer item, é só perguntar.",
+  "messages": {
+    "after_submit": "A solicitação já foi enviada para análise e não pode mais ser alterada por aqui. Fale com seu gerente para retificar.",
+    "submitted": "Solicitação enviada para análise! Você recebe o retorno por e-mail em até 5 dias úteis."
+  },
+  "sections": [
+    {
+      "id": "solicitante",
+      "label": "Solicitante",
+      "aliases": [
+        "solicitante",
+        "dados do solicitante",
+        "cadastro"
+      ],
+      "children": [
+        {
+          "kind": "field",
+          "id": "tipo_solicitante",
+          "label": "Tipo de solicitante",
+          "type": "enum",
+          "required": true,
+          "aliases": [
+            "tipo de solicitante",
+            "tipo",
+            "pessoa"
+          ],
+          "options": [
+            {
+              "value": "PF",
+              "label": "Pessoa Física",
+              "aliases": [
+                "pf",
+                "pessoa fisica",
+                "física",
+                "fisica"
+              ]
+            },
+            {
+              "value": "PJ",
+              "label": "Pessoa Jurídica",
+              "aliases": [
+                "pj",
+                "pessoa juridica",
+                "empresa",
+                "jurídica"
+              ]
+            },
+            {
+              "value": "MEI",
+              "label": "MEI",
+              "aliases": [
+                "mei",
+                "microempreendedor individual",
+                "microempreendedor"
+              ]
+            }
+          ],
+          "help": {
+            "why": "O tipo de solicitante define quais documentos e dados precisamos.",
+            "options_explained": {
+              "PF": "crédito em nome de uma pessoa (CPF)",
+              "PJ": "crédito para empresa com CNPJ e sócios",
+              "MEI": "microempreendedor individual, com CNPJ e faturamento até R$ 81 mil/ano"
+            }
+          }
+        },
+        {
+          "kind": "group",
+          "id": "pf",
+          "label": "Dados pessoais",
+          "aliases": [
+            "dados pessoais"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "tipo_solicitante"
+              },
+              "PF"
+            ]
+          },
+          "children": [
+            {
+              "kind": "field",
+              "id": "nome_completo",
+              "label": "Nome completo",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "nome",
+                "nome completo"
+              ],
+              "validation": {
+                "min_length": 5
+              }
+            },
+            {
+              "kind": "field",
+              "id": "cpf",
+              "label": "CPF",
+              "type": "cpf",
+              "required": true,
+              "aliases": [
+                "cpf"
+              ],
+              "help": {
+                "why": "O CPF é obrigatório para consulta de crédito (Bacen/SCR).",
+                "format": "000.000.000-00",
+                "privacy": "Usado apenas para análise de crédito, conforme a LGPD."
+              }
+            },
+            {
+              "kind": "field",
+              "id": "data_nascimento",
+              "label": "Data de nascimento",
+              "type": "date",
+              "required": true,
+              "aliases": [
+                "nascimento",
+                "data de nascimento"
+              ],
+              "validation": {
+                "min_age": 18
+              },
+              "help": {
+                "why": "Crédito só pode ser concedido a maiores de 18 anos.",
+                "format": "dd/mm/aaaa"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "renda_mensal",
+              "label": "Renda mensal",
+              "type": "money",
+              "required": true,
+              "aliases": [
+                "renda",
+                "renda mensal",
+                "salário"
+              ],
+              "validation": {
+                "min": 1
+              }
+            },
+            {
+              "kind": "field",
+              "id": "profissao",
+              "label": "Profissão",
+              "type": "string",
+              "aliases": [
+                "profissão"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "estado_civil",
+              "label": "Estado civil",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "estado civil"
+              ],
+              "options": [
+                {
+                  "value": "solteiro",
+                  "label": "solteiro(a)",
+                  "aliases": [
+                    "solteira",
+                    "solteiro"
+                  ]
+                },
+                {
+                  "value": "casado",
+                  "label": "casado(a)",
+                  "aliases": [
+                    "casada",
+                    "casado"
+                  ]
+                },
+                {
+                  "value": "uniao_estavel",
+                  "label": "união estável",
+                  "aliases": [
+                    "uniao estavel",
+                    "união estável"
+                  ]
+                },
+                {
+                  "value": "divorciado",
+                  "label": "divorciado(a)",
+                  "aliases": [
+                    "divorciada",
+                    "divorciado"
+                  ]
+                },
+                {
+                  "value": "viuvo",
+                  "label": "viúvo(a)",
+                  "aliases": [
+                    "viúva",
+                    "viuva",
+                    "viúvo"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "regime_bens",
+              "label": "Regime de bens",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "regime",
+                "regime de bens"
+              ],
+              "visible_if": {
+                "in": [
+                  {
+                    "var": "$item.estado_civil"
+                  },
+                  [
+                    "casado",
+                    "uniao_estavel"
+                  ]
+                ]
+              },
+              "options": [
+                "comunhao_parcial",
+                "comunhao_universal",
+                "separacao_total",
+                "participacao_final"
+              ],
+              "help": {
+                "why": "O regime de bens define se o cônjuge precisa anuir com garantias."
+              }
+            },
+            {
+              "kind": "group",
+              "id": "conjuge",
+              "label": "Cônjuge",
+              "aliases": [
+                "cônjuge",
+                "esposa",
+                "marido"
+              ],
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.estado_civil"
+                  },
+                  "casado"
+                ]
+              },
+              "children": [
+                {
+                  "kind": "field",
+                  "id": "nome",
+                  "label": "Nome do cônjuge",
+                  "type": "string",
+                  "required": true,
+                  "aliases": [
+                    "nome do cônjuge"
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "cpf",
+                  "label": "CPF do cônjuge",
+                  "type": "cpf",
+                  "required": true,
+                  "aliases": [
+                    "cpf do cônjuge"
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "renda_mensal",
+                  "label": "Renda mensal do cônjuge",
+                  "type": "money",
+                  "aliases": [
+                    "renda do cônjuge"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "pj",
+          "label": "Dados da empresa",
+          "aliases": [
+            "empresa",
+            "dados da empresa"
+          ],
+          "visible_if": {
+            "in": [
+              {
+                "var": "tipo_solicitante"
+              },
+              [
+                "PJ",
+                "MEI"
+              ]
+            ]
+          },
+          "children": [
+            {
+              "kind": "field",
+              "id": "cnpj",
+              "label": "CNPJ",
+              "type": "cnpj",
+              "required": true,
+              "aliases": [
+                "cnpj"
+              ],
+              "help": {
+                "format": "00.000.000/0000-00",
+                "where_to_find": "No cartão CNPJ, emitido no site da Receita Federal."
+              }
+            },
+            {
+              "kind": "field",
+              "id": "razao_social",
+              "label": "Razão social",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "razão social",
+                "razao social"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "nome_fantasia",
+              "label": "Nome fantasia",
+              "type": "string",
+              "aliases": [
+                "nome fantasia"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "porte",
+              "label": "Porte da empresa",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "porte"
+              ],
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$root.tipo_solicitante"
+                  },
+                  "PJ"
+                ]
+              },
+              "options": [
+                {
+                  "value": "ME",
+                  "label": "Microempresa (ME)",
+                  "aliases": [
+                    "me",
+                    "microempresa"
+                  ]
+                },
+                {
+                  "value": "EPP",
+                  "label": "Empresa de Pequeno Porte (EPP)",
+                  "aliases": [
+                    "epp",
+                    "pequeno porte",
+                    "pequena"
+                  ]
+                },
+                {
+                  "value": "MEDIO",
+                  "label": "Médio porte",
+                  "aliases": [
+                    "média",
+                    "media",
+                    "médio",
+                    "medio"
+                  ]
+                },
+                {
+                  "value": "GRANDE",
+                  "label": "Grande porte",
+                  "aliases": [
+                    "grande"
+                  ]
+                }
+              ],
+              "help": {
+                "why": "O porte define o limite de crédito disponível.",
+                "options_explained": {
+                  "ME": "faturamento até R$ 360 mil/ano (limite R$ 500 mil)",
+                  "EPP": "até R$ 4,8 milhões/ano (limite R$ 2 milhões)",
+                  "MEDIO": "até R$ 300 milhões/ano (limite R$ 10 milhões)",
+                  "GRANDE": "acima disso (limite R$ 50 milhões)"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "id": "cnae",
+              "label": "CNAE principal",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "cnae",
+                "atividade"
+              ],
+              "validation": {
+                "pattern": "^\\d{4}-\\d/\\d{2}$",
+                "pattern_message": "use o formato 0000-0/00"
+              },
+              "help": {
+                "example": "4751-2/01",
+                "where_to_find": "No cartão CNPJ, campo 'código e descrição da atividade econômica principal'."
+              }
+            },
+            {
+              "kind": "field",
+              "id": "data_abertura",
+              "label": "Data de abertura",
+              "type": "date",
+              "required": true,
+              "aliases": [
+                "abertura",
+                "data de abertura"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "faturamento_anual",
+              "label": "Faturamento anual",
+              "type": "money",
+              "required": true,
+              "aliases": [
+                "faturamento",
+                "faturamento anual",
+                "receita"
+              ],
+              "help": {
+                "why": "O faturamento entra no cálculo da capacidade de pagamento; acima de R$ 4,8 milhões exigimos balanço e auditoria.",
+                "example": "R$ 1.200.000,00"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "balanco_url",
+              "label": "Link do último balanço",
+              "type": "url",
+              "required_if": {
+                ">": [
+                  {
+                    "var": "$item.faturamento_anual"
+                  },
+                  4800000
+                ]
+              },
+              "aliases": [
+                "balanço",
+                "balanco"
+              ],
+              "validation": {
+                "cross": "https_url"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "auditoria_independente",
+              "label": "O balanço passou por auditoria independente?",
+              "type": "boolean",
+              "required_if": {
+                ">": [
+                  {
+                    "var": "$item.faturamento_anual"
+                  },
+                  4800000
+                ]
+              },
+              "aliases": [
+                "auditoria"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "repeatable_group",
+          "id": "socios",
+          "label": "Sócios",
+          "item_name": "sócio",
+          "aliases": [
+            "sócio",
+            "sócia",
+            "sócios",
+            "socio",
+            "socios"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "tipo_solicitante"
+              },
+              "PJ"
+            ]
+          },
+          "min_items": 1,
+          "max_items": 10,
+          "item_label": "{{nome}}",
+          "ask_first": "Agora os sócios. Qual o nome do primeiro sócio?",
+          "ask_more": "Tem mais algum sócio?",
+          "group_rules": [
+            {
+              "id": "soma_100",
+              "type": "custom",
+              "fn": "sum_equals",
+              "args": {
+                "field": "participacao",
+                "total": 100
+              },
+              "message": "As participações dos sócios precisam somar 100%."
+            },
+            {
+              "id": "um_administrador",
+              "type": "min_count_where",
+              "min": 1,
+              "where": {
+                "==": [
+                  {
+                    "var": "e_administrador"
+                  },
+                  true
+                ]
+              },
+              "message": "Pelo menos um sócio precisa ser administrador."
+            },
+            {
+              "id": "cpf_unico",
+              "type": "unique",
+              "key": [
+                "cpf"
+              ],
+              "message": "Há CPF repetido entre os sócios."
+            }
+          ],
+          "fields": [
+            {
+              "kind": "field",
+              "id": "nome",
+              "label": "Nome do sócio",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "nome"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "cpf",
+              "label": "CPF do sócio",
+              "type": "cpf",
+              "required": true,
+              "aliases": [
+                "cpf"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "participacao",
+              "label": "Participação (%)",
+              "type": "number",
+              "required": true,
+              "aliases": [
+                "participação",
+                "participacao",
+                "%",
+                "cotas"
+              ],
+              "validation": {
+                "min": 0.01,
+                "max": 100
+              }
+            },
+            {
+              "kind": "field",
+              "id": "e_administrador",
+              "label": "É administrador?",
+              "type": "boolean",
+              "required": true,
+              "aliases": [
+                "administrador",
+                "admin"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endereco_sec",
+      "label": "Endereço",
+      "aliases": [
+        "endereço",
+        "endereco"
+      ],
+      "children": [
+        {
+          "kind": "group",
+          "id": "endereco",
+          "label": "Endereço principal",
+          "aliases": [
+            "endereço principal"
+          ],
+          "children": [
+            {
+              "kind": "field",
+              "id": "cep",
+              "label": "CEP",
+              "type": "cep",
+              "required": true,
+              "aliases": [
+                "cep"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "logradouro",
+              "label": "Logradouro",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "rua",
+                "logradouro",
+                "avenida"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "numero",
+              "label": "Número",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "número",
+                "numero"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "complemento",
+              "label": "Complemento",
+              "type": "string",
+              "aliases": [
+                "complemento"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "cidade",
+              "label": "Cidade",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "cidade"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "uf",
+              "label": "UF",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "uf",
+                "estado"
+              ],
+              "options": [
+                "AC",
+                "AL",
+                "AP",
+                "AM",
+                "BA",
+                "CE",
+                "DF",
+                "ES",
+                "GO",
+                "MA",
+                "MT",
+                "MS",
+                "MG",
+                "PA",
+                "PB",
+                "PR",
+                "PE",
+                "PI",
+                "RJ",
+                "RN",
+                "RS",
+                "RO",
+                "RR",
+                "SC",
+                "SP",
+                "SE",
+                "TO"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "mesmo_endereco_correspondencia",
+          "label": "A correspondência vai para o mesmo endereço?",
+          "type": "boolean",
+          "required": true,
+          "aliases": [
+            "mesmo endereço",
+            "correspondência"
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "endereco_correspondencia",
+          "label": "Endereço de correspondência",
+          "aliases": [
+            "endereço de correspondência"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "mesmo_endereco_correspondencia"
+              },
+              false
+            ]
+          },
+          "children": [
+            {
+              "kind": "field",
+              "id": "cep",
+              "label": "CEP de correspondência",
+              "type": "cep",
+              "required": true,
+              "aliases": [
+                "cep de correspondência"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "logradouro",
+              "label": "Logradouro de correspondência",
+              "type": "string",
+              "required": true
+            },
+            {
+              "kind": "field",
+              "id": "numero",
+              "label": "Número de correspondência",
+              "type": "string",
+              "required": true
+            },
+            {
+              "kind": "field",
+              "id": "cidade",
+              "label": "Cidade de correspondência",
+              "type": "string",
+              "required": true
+            },
+            {
+              "kind": "field",
+              "id": "uf",
+              "label": "UF de correspondência",
+              "type": "enum",
+              "required": true,
+              "options": [
+                "AC",
+                "AL",
+                "AP",
+                "AM",
+                "BA",
+                "CE",
+                "DF",
+                "ES",
+                "GO",
+                "MA",
+                "MT",
+                "MS",
+                "MG",
+                "PA",
+                "PB",
+                "PR",
+                "PE",
+                "PI",
+                "RJ",
+                "RN",
+                "RS",
+                "RO",
+                "RR",
+                "SC",
+                "SP",
+                "SE",
+                "TO"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credito_sec",
+      "label": "Crédito",
+      "aliases": [
+        "crédito",
+        "credito",
+        "empréstimo"
+      ],
+      "children": [
+        {
+          "kind": "group",
+          "id": "credito",
+          "label": "Condições do crédito",
+          "aliases": [
+            "condições"
+          ],
+          "children": [
+            {
+              "kind": "field",
+              "id": "finalidade",
+              "label": "Finalidade do crédito",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "finalidade",
+                "para que"
+              ],
+              "options": [
+                {
+                  "value": "capital_giro",
+                  "label": "capital de giro",
+                  "aliases": [
+                    "giro",
+                    "capital de giro"
+                  ]
+                },
+                {
+                  "value": "investimento",
+                  "label": "investimento",
+                  "aliases": [
+                    "expansão",
+                    "obra",
+                    "reforma"
+                  ]
+                },
+                {
+                  "value": "refinanciamento",
+                  "label": "refinanciamento",
+                  "aliases": [
+                    "refinanciar",
+                    "portabilidade"
+                  ]
+                },
+                {
+                  "value": "aquisicao_equipamento",
+                  "label": "aquisição de equipamento",
+                  "aliases": [
+                    "equipamento",
+                    "máquina",
+                    "maquina"
+                  ]
+                }
+              ],
+              "help": {
+                "why": "A finalidade muda as condições e os dados complementares que pedimos."
+              }
+            },
+            {
+              "kind": "field",
+              "id": "descricao_investimento",
+              "label": "Descreva o investimento",
+              "type": "string",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.finalidade"
+                  },
+                  "investimento"
+                ]
+              },
+              "aliases": [
+                "descrição do investimento"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "equipamento_descricao",
+              "label": "Qual equipamento será adquirido?",
+              "type": "string",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.finalidade"
+                  },
+                  "aquisicao_equipamento"
+                ]
+              },
+              "aliases": [
+                "equipamento"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "fornecedor_cnpj",
+              "label": "CNPJ do fornecedor do equipamento",
+              "type": "cnpj",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.finalidade"
+                  },
+                  "aquisicao_equipamento"
+                ]
+              },
+              "aliases": [
+                "cnpj do fornecedor",
+                "fornecedor"
+              ]
+            },
+            {
+              "kind": "repeatable_group",
+              "id": "contratos_refinanciados",
+              "label": "Contratos a refinanciar",
+              "item_name": "contrato",
+              "aliases": [
+                "contrato",
+                "contratos",
+                "contratos refinanciados"
+              ],
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.finalidade"
+                  },
+                  "refinanciamento"
+                ]
+              },
+              "min_items": 1,
+              "max_items": 5,
+              "item_label": "{{instituicao}} {{numero_contrato}}",
+              "ask_first": "Quais contratos serão refinanciados? Comece pela instituição do primeiro.",
+              "ask_more": "Mais algum contrato a refinanciar?",
+              "fields": [
+                {
+                  "kind": "field",
+                  "id": "instituicao",
+                  "label": "Instituição",
+                  "type": "string",
+                  "required": true,
+                  "aliases": [
+                    "banco",
+                    "instituição"
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "numero_contrato",
+                  "label": "Número do contrato",
+                  "type": "string",
+                  "required": true,
+                  "aliases": [
+                    "número do contrato"
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "saldo_devedor",
+                  "label": "Saldo devedor",
+                  "type": "money",
+                  "required": true,
+                  "aliases": [
+                    "saldo",
+                    "saldo devedor"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "valor_solicitado",
+              "label": "Valor solicitado",
+              "type": "money",
+              "required": true,
+              "aliases": [
+                "valor",
+                "valor solicitado",
+                "quanto"
+              ],
+              "validation": {
+                "min": 1000,
+                "rules": [
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "==": [
+                              {
+                                "var": "$root.tipo_solicitante"
+                              },
+                              "PF"
+                            ]
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            200000
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o limite para pessoa física é R$ 200 mil"
+                  },
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "==": [
+                              {
+                                "var": "$root.tipo_solicitante"
+                              },
+                              "MEI"
+                            ]
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            150000
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o limite para MEI é R$ 150 mil"
+                  },
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "and": [
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.tipo_solicitante"
+                                  },
+                                  "PJ"
+                                ]
+                              },
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.pj.porte"
+                                  },
+                                  "ME"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            500000
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o limite para microempresa é R$ 500 mil"
+                  },
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "and": [
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.tipo_solicitante"
+                                  },
+                                  "PJ"
+                                ]
+                              },
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.pj.porte"
+                                  },
+                                  "EPP"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            2000000
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o limite para EPP é R$ 2 milhões"
+                  },
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "and": [
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.tipo_solicitante"
+                                  },
+                                  "PJ"
+                                ]
+                              },
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.pj.porte"
+                                  },
+                                  "MEDIO"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            10000000
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o limite para empresa de médio porte é R$ 10 milhões"
+                  },
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "and": [
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.tipo_solicitante"
+                                  },
+                                  "PJ"
+                                ]
+                              },
+                              {
+                                "==": [
+                                  {
+                                    "var": "$root.pj.porte"
+                                  },
+                                  "GRANDE"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            50000000
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o limite para empresa de grande porte é R$ 50 milhões"
+                  }
+                ]
+              },
+              "help": {
+                "why": "O valor é analisado frente ao limite do perfil e à capacidade de pagamento.",
+                "example": "R$ 250.000,00"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "prazo_meses",
+              "label": "Prazo (meses)",
+              "type": "number",
+              "required": true,
+              "aliases": [
+                "prazo",
+                "parcelas",
+                "meses"
+              ],
+              "validation": {
+                "integer": true,
+                "min": 1,
+                "max": 120
+              },
+              "help": {
+                "example": "36",
+                "format": "de 1 a 120 meses"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "carencia_meses",
+              "label": "Carência (meses)",
+              "type": "number",
+              "required": true,
+              "aliases": [
+                "carência",
+                "carencia"
+              ],
+              "visible_if": {
+                ">": [
+                  {
+                    "var": "$item.valor_solicitado"
+                  },
+                  100000
+                ]
+              },
+              "validation": {
+                "integer": true,
+                "min": 0,
+                "rules": [
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "var": "$item.prazo_meses"
+                          }
+                        },
+                        {
+                          "<=": [
+                            {
+                              "var": "$value"
+                            },
+                            {
+                              "/": [
+                                {
+                                  "var": "$item.prazo_meses"
+                                },
+                                3
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "a carência pode ser de no máximo 1/3 do prazo"
+                  }
+                ]
+              },
+              "help": {
+                "why": "Carência é o período sem pagar parcelas; disponível para valores acima de R$ 100 mil, limitada a 1/3 do prazo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garantias_sec",
+      "label": "Garantias",
+      "aliases": [
+        "garantias",
+        "garantia"
+      ],
+      "children": [
+        {
+          "kind": "field",
+          "id": "possui_garantia",
+          "label": "Você vai oferecer garantia?",
+          "type": "boolean",
+          "required": true,
+          "aliases": [
+            "garantia",
+            "possui garantia"
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "tipo_garantia",
+          "label": "Tipo de garantia",
+          "type": "enum",
+          "required": true,
+          "aliases": [
+            "tipo de garantia"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "possui_garantia"
+              },
+              true
+            ]
+          },
+          "options": [
+            {
+              "value": "imovel",
+              "label": "imóvel",
+              "aliases": [
+                "imovel",
+                "casa",
+                "apartamento"
+              ]
+            },
+            {
+              "value": "veiculo",
+              "label": "veículo",
+              "aliases": [
+                "veiculo",
+                "carro"
+              ]
+            },
+            {
+              "value": "aval",
+              "label": "aval",
+              "aliases": [
+                "avalista"
+              ]
+            },
+            {
+              "value": "recebiveis",
+              "label": "recebíveis",
+              "aliases": [
+                "recebiveis",
+                "duplicatas"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "imovel",
+          "label": "Imóvel em garantia",
+          "aliases": [
+            "imóvel"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "tipo_garantia"
+              },
+              "imovel"
+            ]
+          },
+          "children": [
+            {
+              "kind": "field",
+              "id": "matricula",
+              "label": "Matrícula do imóvel",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "matrícula"
+              ],
+              "help": {
+                "where_to_find": "Na certidão de matrícula emitida pelo cartório de registro de imóveis."
+              }
+            },
+            {
+              "kind": "field",
+              "id": "cartorio",
+              "label": "Cartório de registro",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "cartório"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "alienado",
+              "label": "O imóvel já está alienado a algum banco?",
+              "type": "boolean",
+              "required": true,
+              "aliases": [
+                "alienado",
+                "alienação"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "banco_credor",
+              "label": "Banco credor da alienação",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "banco credor"
+              ],
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.alienado"
+                  },
+                  true
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "veiculo",
+          "label": "Veículo em garantia",
+          "aliases": [
+            "veículo"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "tipo_garantia"
+              },
+              "veiculo"
+            ]
+          },
+          "children": [
+            {
+              "kind": "field",
+              "id": "renavam",
+              "label": "RENAVAM",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "renavam"
+              ],
+              "validation": {
+                "pattern": "^\\d{11}$",
+                "pattern_message": "o RENAVAM tem 11 dígitos"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "placa",
+              "label": "Placa",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "placa"
+              ],
+              "validation": {
+                "uppercase": true,
+                "pattern": "^[A-Z]{3}-?\\d[A-Z0-9]\\d{2}$",
+                "pattern_message": "placa inválida"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "repeatable_group",
+          "id": "avalistas",
+          "label": "Avalistas",
+          "item_name": "avalista",
+          "aliases": [
+            "avalista",
+            "avalistas"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "tipo_garantia"
+              },
+              "aval"
+            ]
+          },
+          "min_items": 1,
+          "max_items": 3,
+          "item_label": "{{nome}}",
+          "ask_first": "Quem será o avalista? Comece pelo nome.",
+          "ask_more": "Mais algum avalista?",
+          "group_rules": [
+            {
+              "id": "cpf_avalista_unico",
+              "type": "unique",
+              "key": [
+                "cpf"
+              ],
+              "message": "Avalistas precisam ter CPFs diferentes."
+            }
+          ],
+          "fields": [
+            {
+              "kind": "field",
+              "id": "nome",
+              "label": "Nome do avalista",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "nome"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "cpf",
+              "label": "CPF do avalista",
+              "type": "cpf",
+              "required": true,
+              "aliases": [
+                "cpf"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "renda",
+              "label": "Renda mensal do avalista",
+              "type": "money",
+              "required": true,
+              "aliases": [
+                "renda"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "documentos_sec",
+      "label": "Documentos e contato",
+      "aliases": [
+        "documentos",
+        "contato"
+      ],
+      "children": [
+        {
+          "kind": "field",
+          "id": "links_documentos",
+          "label": "Links dos documentos",
+          "type": "array",
+          "item_type": "url",
+          "required": true,
+          "aliases": [
+            "documentos",
+            "links",
+            "links dos documentos"
+          ],
+          "validation": {
+            "min_items": 1,
+            "max_items": 5,
+            "unique": true
+          },
+          "help": {
+            "why": "Os documentos comprovam identidade, renda e situação da empresa.",
+            "example": "https://drive.example.com/docs/contrato-social.pdf",
+            "format": "de 1 a 5 links https, separados por vírgula"
+          }
+        },
+        {
+          "kind": "field",
+          "id": "email",
+          "label": "E-mail para contato",
+          "type": "email",
+          "required": true,
+          "aliases": [
+            "e-mail",
+            "email"
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "telefone",
+          "label": "Telefone para contato",
+          "type": "phone_br",
+          "required": true,
+          "aliases": [
+            "telefone",
+            "celular",
+            "whatsapp"
+          ],
+          "help": {
+            "format": "DDD + número"
+          }
+        },
+        {
+          "kind": "field",
+          "id": "consentimento_lgpd",
+          "label": "Você autoriza o tratamento dos seus dados para a análise de crédito?",
+          "type": "boolean",
+          "required": true,
+          "aliases": [
+            "consentimento",
+            "lgpd",
+            "autorização"
+          ],
+          "validation": {
+            "rules": [
+              {
+                "logic": {
+                  "==": [
+                    {
+                      "var": "$value"
+                    },
+                    true
+                  ]
+                },
+                "message": "sem a sua autorização não conseguimos analisar o pedido"
+              }
+            ]
+          },
+          "help": {
+            "why": "A LGPD exige seu consentimento para usarmos seus dados na análise de crédito.",
+            "privacy": "Os dados são usados apenas para a análise e a formalização do crédito, compartilhados somente com o Bacen (SCR) e birôs de crédito, e retidos por 5 anos após o encerramento da relação, conforme exigência regulatória. Você pode pedir acesso, correção ou exclusão pelo canal de privacidade."
+          }
+        }
+      ]
+    }
+  ]
+}

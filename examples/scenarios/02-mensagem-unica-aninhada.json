@@ -1,0 +1,36 @@
+{
+  "name": "Uma mensagem cria 2 influenciadores com 2 e 1 redes; bot pede só o que faltou",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_ate_influenciadores"
+    },
+    {
+      "user": "João (micro, cachê 5000) com instagram https://instagram.com/joao e tiktok https://tiktok.com/@joao, e Maria (nano, permuta) só youtube https://youtube.com/@maria",
+      "expect": {
+        "intent": "answer",
+        "count": {
+          "influenciadores": 2,
+          "influenciadores[0].redes": 2,
+          "influenciadores[1].redes": 1
+        },
+        "values": {
+          "influenciadores[0].porte": "micro",
+          "influenciadores[0].contrato": "cache",
+          "influenciadores[0].cache": 5000,
+          "influenciadores[0].redes[1].handle": "@joao",
+          "influenciadores[1].redes[0].plataforma": "youtube"
+        },
+        "contains": [
+          "Cadastrei influenciador João",
+          "Cadastrei influenciador Maria",
+          "Número de seguidores (João › instagram @joao)"
+        ],
+        "not_contains": [
+          "Nome do influenciador",
+          "Porte"
+        ]
+      }
+    }
+  ]
+}

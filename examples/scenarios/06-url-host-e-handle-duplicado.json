@@ -1,0 +1,60 @@
+{
+  "name": "URL com host errado é recusada com motivo; handle duplicado dispara group_rule",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_ate_influenciadores"
+    },
+    {
+      "user": "Maria (nano, permuta) com youtube https://instagram.com/maria",
+      "expect": {
+        "values": {
+          "influenciadores[0].redes[0].plataforma": "youtube",
+          "influenciadores[0].redes[0].url": {
+            "$exists": false
+          }
+        },
+        "contains": "esse link não é do youtube (use youtube.com ou youtu.be)"
+      }
+    },
+    {
+      "user": "kit de produtos",
+      "expect": {
+        "contains": "Link do perfil e Número de seguidores (Maria › youtube)"
+      }
+    },
+    {
+      "user": "http://youtube.com/@maria",
+      "expect": {
+        "contains": "precisa usar https"
+      }
+    },
+    {
+      "user": "https://127.0.0.1/maria",
+      "expect": {
+        "contains": "endereço IP"
+      }
+    },
+    {
+      "user": "https://youtube.com/@maria",
+      "expect": {
+        "values": {
+          "influenciadores[0].redes[0].handle": "@maria"
+        }
+      }
+    },
+    {
+      "user": "adiciona mais um influenciador: Mari Clone com youtube https://www.youtube.com/@Maria",
+      "expect": {
+        "count": {
+          "influenciadores": 2
+        },
+        "contains": [
+          "Esse perfil já está na campanha.",
+          "Maria › youtube @maria",
+          "Mari Clone › youtube @maria"
+        ]
+      }
+    }
+  ]
+}

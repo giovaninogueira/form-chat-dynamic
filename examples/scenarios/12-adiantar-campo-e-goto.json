@@ -1,0 +1,52 @@
+{
+  "name": "Adiantar campo futuro e ir para outro bloco (goto) com retorno pela pilha",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "user": "Verão 2027; Solar"
+    },
+    {
+      "user": "já adianto que o orçamento é 300 mil",
+      "expect": {
+        "values": {
+          "orcamento_total": 300000
+        },
+        "contains": [
+          "Anotado: Orçamento total = R$ 300.000,00",
+          "Objetivo principal"
+        ]
+      }
+    },
+    {
+      "user": "vamos para o bloco de influenciadores",
+      "expect": {
+        "intent": "goto",
+        "frame": "@influencia",
+        "contains": "A campanha vai usar influenciadores?"
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "frame": "",
+        "values": {
+          "usa_influenciadores": false
+        },
+        "contains": [
+          "Voltando para onde estávamos",
+          "Objetivo principal"
+        ]
+      }
+    },
+    {
+      "user": "awareness",
+      "expect": {
+        "contains": [
+          "Data de início",
+          "Data de término"
+        ],
+        "not_contains": "Orçamento total"
+      }
+    }
+  ]
+}

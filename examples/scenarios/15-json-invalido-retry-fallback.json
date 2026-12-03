@@ -1,0 +1,35 @@
+{
+  "name": "JSON inválido do LLM: retry resolve; falha dupla cai no fallback sem corromper o estado",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "user": "Verão 2027; Solar #badjson",
+      "expect": {
+        "intent": "answer",
+        "values": {
+          "nome_campanha": "Verão 2027",
+          "marca": "Solar"
+        }
+      }
+    },
+    {
+      "user": "awareness #badjson-sempre",
+      "expect": {
+        "kind": "fallback",
+        "unchanged": true,
+        "contains": [
+          "não entendi",
+          "Objetivo principal"
+        ]
+      }
+    },
+    {
+      "user": "awareness",
+      "expect": {
+        "values": {
+          "objetivo": "awareness"
+        }
+      }
+    }
+  ]
+}

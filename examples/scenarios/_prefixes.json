@@ -1,0 +1,72 @@
+{
+  "campanha_ate_influenciadores": [
+    "Verão 2027; Solar",
+    "awareness",
+    "01/12/2026; 28/02/2027",
+    "150 mil",
+    "mulheres 25-34, esportistas",
+    "sim"
+  ],
+  "campanha_dois_influenciadores": [
+    "Verão 2027; Solar",
+    "awareness",
+    "01/12/2026; 28/02/2027",
+    "150 mil",
+    "mulheres 25-34, esportistas",
+    "sim",
+    "João (micro, cachê 5000) com instagram https://instagram.com/joao e tiktok https://tiktok.com/@joao, e Maria (nano, permuta) só youtube https://youtube.com/@maria"
+  ],
+  "campanha_influenciadores_completos": [
+    "Verão 2027; Solar",
+    "awareness",
+    "01/12/2026; 28/02/2027",
+    "150 mil",
+    "mulheres 25-34, esportistas",
+    "sim",
+    "João (micro, cachê 5000) com instagram https://instagram.com/joao e tiktok https://tiktok.com/@joao, e Maria (nano, permuta) só youtube https://youtube.com/@maria",
+    "120k",
+    "post e reels",
+    "80 mil",
+    "video",
+    "não",
+    "kit de produtos",
+    "30000",
+    "video, live",
+    "sim",
+    "não",
+    "não"
+  ],
+  "campanha_ate_revisao_sem_influenciadores": [
+    "Verão 2027; Solar",
+    "awareness",
+    "01/12/2026; 28/02/2027",
+    "150 mil",
+    "mulheres 25-34, esportistas",
+    "não",
+    "não",
+    "Ana Lima; ana@solar.com; (11) 98765-4321",
+    "não"
+  ],
+  "credito_pj_ate_socios": [
+    "PJ",
+    "11.222.333/0001-81; Padaria Pão Bom Ltda",
+    "EPP",
+    "4721-1/02; 10/03/2015",
+    "1.200.000"
+  ],
+  "credito_pj_ate_credito": [
+    "PJ",
+    "11.222.333/0001-81; Padaria Pão Bom Ltda",
+    "EPP",
+    "4721-1/02; 10/03/2015",
+    "1.200.000",
+    "Carlos Souza (cpf 529.982.247-25, 60%, administrador) e Beatriz Lima (cpf 111.444.777-35, 40%)",
+    "não",
+    "não",
+    "01310-100; Av. Paulista; 1000",
+    "São Paulo",
+    "SP",
+    "sim",
+    "capital de giro"
+  ]
+}

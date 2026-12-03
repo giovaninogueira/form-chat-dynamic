@@ -1,0 +1,57 @@
+{
+  "name": "Campo locked recusado; edição no resumo; envio; edição após envio recusada",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_ate_revisao_sem_influenciadores"
+    },
+    {
+      "user": "muda o protocolo para ABC123",
+      "expect": {
+        "kind": "refusal",
+        "phase": "reviewing",
+        "unchanged": true,
+        "contains": "não pode ser alterado"
+      }
+    },
+    {
+      "user": "muda a marca para Lunar",
+      "expect": {
+        "phase": "reviewing",
+        "kind": "review",
+        "values": {
+          "marca": "Lunar"
+        },
+        "contains": [
+          "Atualizei Marca anunciante: de Solar para Lunar",
+          "Marca anunciante: Lunar"
+        ]
+      }
+    },
+    {
+      "user": "não, quero alterar",
+      "expect": {
+        "kind": "info",
+        "contains": "O que você quer alterar?"
+      }
+    },
+    {
+      "user": "confirmo",
+      "expect": {
+        "kind": "submitted",
+        "phase": "submitted"
+      }
+    },
+    {
+      "user": "muda a marca para Sol",
+      "expect": {
+        "kind": "refusal",
+        "phase": "submitted",
+        "values": {
+          "marca": "Lunar"
+        },
+        "contains": "já foi enviado"
+      }
+    }
+  ]
+}

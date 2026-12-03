@@ -1,0 +1,183 @@
+{
+  "name": "Caminho feliz completo do crédito PJ (sócios, aval, documentos)",
+  "schema": "credito-empresarial",
+  "steps": [
+    {
+      "user": "PJ",
+      "expect": {
+        "contains": [
+          "CNPJ",
+          "Razão social"
+        ]
+      }
+    },
+    {
+      "user": "11.222.333/0001-81; Padaria Pão Bom Ltda",
+      "expect": {
+        "values": {
+          "pj.cnpj": "11222333000181",
+          "pj.razao_social": "Padaria Pão Bom Ltda"
+        }
+      }
+    },
+    {
+      "user": "EPP"
+    },
+    {
+      "user": "4721-1/02; 10/03/2015",
+      "expect": {
+        "values": {
+          "pj.data_abertura": "2015-03-10"
+        }
+      }
+    },
+    {
+      "user": "1.200.000",
+      "expect": {
+        "values": {
+          "pj.faturamento_anual": 1200000
+        },
+        "contains": "Qual o nome do primeiro sócio"
+      }
+    },
+    {
+      "user": "Carlos Souza (cpf 529.982.247-25, 60%, administrador) e Beatriz Lima (cpf 111.444.777-35, 40%)",
+      "expect": {
+        "count": {
+          "socios": 2
+        },
+        "values": {
+          "socios[0].participacao": 60,
+          "socios[0].e_administrador": true
+        },
+        "contains": "É administrador (Beatriz Lima)"
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "contains": "Tem mais algum sócio?"
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "groups": {
+          "socios": "closed"
+        },
+        "contains": [
+          "CEP",
+          "Logradouro",
+          "Número"
+        ]
+      }
+    },
+    {
+      "user": "01310-100; Av. Paulista; 1000",
+      "expect": {
+        "values": {
+          "endereco.cep": "01310-100"
+        }
+      }
+    },
+    {
+      "user": "São Paulo"
+    },
+    {
+      "user": "SP"
+    },
+    {
+      "user": "sim",
+      "expect": {
+        "contains": "Finalidade do crédito"
+      }
+    },
+    {
+      "user": "capital de giro"
+    },
+    {
+      "user": "300 mil",
+      "expect": {
+        "contains": [
+          "Prazo (meses)",
+          "Carência (meses)"
+        ]
+      }
+    },
+    {
+      "user": "36; 6",
+      "expect": {
+        "values": {
+          "credito.prazo_meses": 36,
+          "credito.carencia_meses": 6
+        }
+      }
+    },
+    {
+      "user": "sim"
+    },
+    {
+      "user": "aval",
+      "expect": {
+        "contains": "Quem será o avalista?"
+      }
+    },
+    {
+      "user": "Pedro Alves",
+      "expect": {
+        "contains": "CPF do avalista"
+      }
+    },
+    {
+      "user": "390.533.447-05; 15 mil",
+      "expect": {
+        "values": {
+          "avalistas[0].renda": 15000
+        }
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "groups": {
+          "avalistas": "closed"
+        }
+      }
+    },
+    {
+      "user": "https://drive.example.com/a.pdf, https://drive.example.com/b.pdf",
+      "expect": {
+        "count": {
+          "links_documentos": 2
+        }
+      }
+    },
+    {
+      "user": "fin@paobom.com.br; (11) 3333-4444",
+      "expect": {
+        "values": {
+          "telefone": "+551133334444"
+        }
+      }
+    },
+    {
+      "user": "sim",
+      "expect": {
+        "kind": "review",
+        "phase": "reviewing",
+        "contains": [
+          "Padaria Pão Bom Ltda",
+          "Carlos Souza",
+          "Pedro Alves"
+        ]
+      }
+    },
+    {
+      "user": "confirmo",
+      "expect": {
+        "kind": "submitted",
+        "phase": "submitted"
+      }
+    }
+  ]
+}

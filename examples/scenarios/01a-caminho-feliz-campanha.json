@@ -1,0 +1,45 @@
+{
+  "name": "Caminho feliz completo da campanha (2 influenciadores, sem mídia paga)",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_influenciadores_completos"
+    },
+    {
+      "user": "não",
+      "expect": {
+        "groups": {
+          "influenciadores": "closed"
+        },
+        "contains": "Nome do responsável"
+      }
+    },
+    {
+      "user": "Ana Lima; ana@solar.com; (11) 98765-4321",
+      "expect": {
+        "contains": "Há agência envolvida?"
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "kind": "review",
+        "phase": "reviewing",
+        "contains": [
+          "Tudo preenchido!",
+          "João",
+          "Maria",
+          "R$ 150.000,00"
+        ]
+      }
+    },
+    {
+      "user": "confirmo",
+      "expect": {
+        "kind": "submitted",
+        "phase": "submitted",
+        "contains": "Briefing enviado!"
+      }
+    }
+  ]
+}

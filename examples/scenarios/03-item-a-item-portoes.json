@@ -1,0 +1,74 @@
+{
+  "name": "Fluxo item a item com perguntas-portão até fechar o grupo",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_ate_influenciadores"
+    },
+    {
+      "user": "Ana",
+      "expect": {
+        "count": {
+          "influenciadores": 1
+        },
+        "contains": "Porte (Ana)"
+      }
+    },
+    {
+      "user": "micro"
+    },
+    {
+      "user": "cachê",
+      "expect": {
+        "contains": "Valor do cachê (Ana)"
+      }
+    },
+    {
+      "user": "5 mil",
+      "expect": {
+        "contains": "Quais redes sociais Ana vai usar?"
+      }
+    },
+    {
+      "user": "instagram https://instagram.com/ana",
+      "expect": {
+        "count": {
+          "influenciadores[0].redes": 1
+        },
+        "contains": "Número de seguidores (Ana › instagram @ana)"
+      }
+    },
+    {
+      "user": "50 mil"
+    },
+    {
+      "user": "post",
+      "expect": {
+        "kind": "question",
+        "contains": "Tem mais alguma rede de Ana?",
+        "options": [
+          "Sim",
+          "Não"
+        ]
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "groups": {
+          "influenciadores[0].redes": "closed"
+        },
+        "contains": "Tem mais algum influenciador?"
+      }
+    },
+    {
+      "user": "não tem mais",
+      "expect": {
+        "groups": {
+          "influenciadores": "closed"
+        },
+        "contains": "A campanha terá mídia paga"
+      }
+    }
+  ]
+}

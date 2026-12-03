@@ -1,0 +1,42 @@
+{
+  "name": "Dúvida e pedido de exemplo no meio de uma rede, sem alterar estado e retomando o frame",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_dois_influenciadores"
+    },
+    {
+      "user": "por que precisam dos seguidores?",
+      "expect": {
+        "kind": "help",
+        "intent": "ask_why",
+        "unchanged": true,
+        "contains": [
+          "alcance potencial",
+          "Número de seguidores (João › instagram @joao)"
+        ]
+      }
+    },
+    {
+      "user": "me dá um exemplo",
+      "expect": {
+        "kind": "help",
+        "intent": "ask_example",
+        "unchanged": true,
+        "contains": [
+          "Exemplo de Número de seguidores: 120 mil.",
+          "Número de seguidores (João › instagram @joao)"
+        ]
+      }
+    },
+    {
+      "user": "120 mil",
+      "expect": {
+        "values": {
+          "influenciadores[0].redes[0].seguidores": 120000
+        },
+        "contains": "Entregáveis (João › instagram @joao)"
+      }
+    }
+  ]
+}

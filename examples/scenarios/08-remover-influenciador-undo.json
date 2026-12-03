@@ -1,0 +1,46 @@
+{
+  "name": "Remover influenciador com redes (confirma listando sub-itens) e desfazer",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_dois_influenciadores"
+    },
+    {
+      "user": "remove o João",
+      "expect": {
+        "kind": "confirm",
+        "intent": "remove",
+        "unchanged": true,
+        "contains": [
+          "vai remover",
+          "influenciador João — junto: instagram @joao, tiktok @joao"
+        ]
+      }
+    },
+    {
+      "user": "sim",
+      "expect": {
+        "count": {
+          "influenciadores": 1
+        },
+        "values": {
+          "influenciadores[0].nome": "Maria"
+        },
+        "contains": "Removido: João"
+      }
+    },
+    {
+      "user": "desfaz",
+      "expect": {
+        "count": {
+          "influenciadores": 2
+        },
+        "values": {
+          "influenciadores[0].nome": "João",
+          "influenciadores[0].redes[1].plataforma": "tiktok"
+        },
+        "contains": "Desfiz a remoção: João voltou"
+      }
+    }
+  ]
+}

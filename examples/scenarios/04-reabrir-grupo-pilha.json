@@ -1,0 +1,44 @@
+{
+  "name": "Reabrir grupo fechado (nova rede da Maria) e voltar ao ponto original pela pilha",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_influenciadores_completos"
+    },
+    {
+      "user": "adiciona uma rede pra Maria: tiktok https://tiktok.com/@maria",
+      "expect": {
+        "count": {
+          "influenciadores[1].redes": 2
+        },
+        "frame": "influenciadores[1].redes",
+        "groups": {
+          "influenciadores[1].redes": "open"
+        },
+        "contains": "Número de seguidores (Maria › tiktok @maria)"
+      }
+    },
+    {
+      "user": "10 mil"
+    },
+    {
+      "user": "story",
+      "expect": {
+        "contains": "Tem mais alguma rede de Maria?"
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "frame": "",
+        "groups": {
+          "influenciadores[1].redes": "closed"
+        },
+        "contains": [
+          "Voltando para onde estávamos",
+          "A campanha terá mídia paga"
+        ]
+      }
+    }
+  ]
+}

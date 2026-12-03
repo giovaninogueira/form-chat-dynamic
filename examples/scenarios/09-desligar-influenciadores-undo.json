@@ -1,0 +1,71 @@
+{
+  "name": "usa_influenciadores true→false com 3 itens: confirmação, descarte da subárvore e undo",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_ate_influenciadores"
+    },
+    {
+      "user": "João (micro, cachê 5000) com instagram https://instagram.com/joao; Maria (nano, permuta) com youtube https://youtube.com/@maria; Pedro (macro, cachê 9000) com tiktok https://tiktok.com/@pedro",
+      "expect": {
+        "count": {
+          "influenciadores": 3
+        }
+      }
+    },
+    {
+      "user": "altera o uso de influenciadores para não",
+      "expect": {
+        "kind": "confirm",
+        "unchanged": true,
+        "contains": [
+          "vai remover",
+          "Influenciadores: 3 item(ns)"
+        ]
+      }
+    },
+    {
+      "user": "não",
+      "expect": {
+        "kind": "question",
+        "count": {
+          "influenciadores": 3
+        },
+        "contains": "Ok, não alterei nada"
+      }
+    },
+    {
+      "user": "altera o uso de influenciadores para não",
+      "expect": {
+        "kind": "confirm"
+      }
+    },
+    {
+      "user": "sim",
+      "expect": {
+        "values": {
+          "usa_influenciadores": false,
+          "influenciadores": {
+            "$exists": false
+          }
+        },
+        "contains": "A campanha terá mídia paga"
+      }
+    },
+    {
+      "user": "desfaz",
+      "expect": {
+        "count": {
+          "influenciadores": 3
+        },
+        "values": {
+          "usa_influenciadores": true,
+          "influenciadores[2].nome": "Pedro"
+        },
+        "groups": {
+          "influenciadores": "open"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1274 @@
+{
+  "id": "campanha-influenciadores",
+  "title": "Briefing de campanha com influenciadores",
+  "version": "1.0.0",
+  "welcome": "Olá! Vou te ajudar a preencher o briefing da campanha. Você pode responder em linguagem natural, mandar vários dados de uma vez, pedir exemplos, perguntar por que pedimos algo ou corrigir qualquer resposta.",
+  "messages": {
+    "after_submit": "Este briefing já foi enviado e não aceita mais alterações. Para mudar algo, abra uma solicitação de revisão com o time de campanhas.",
+    "submitted": "Briefing enviado! Protocolo {{protocolo}}. O time de campanhas entra em contato em até 2 dias úteis."
+  },
+  "sections": [
+    {
+      "id": "geral",
+      "label": "Dados gerais",
+      "aliases": [
+        "geral",
+        "dados gerais",
+        "informações gerais"
+      ],
+      "children": [
+        {
+          "kind": "field",
+          "id": "protocolo",
+          "label": "Protocolo",
+          "type": "string",
+          "locked": true,
+          "default": "CMP-{{id}}",
+          "aliases": [
+            "protocolo",
+            "número do protocolo"
+          ],
+          "help": {
+            "why": "O protocolo identifica o briefing em todo o atendimento. É gerado pelo sistema e não pode ser alterado."
+          }
+        },
+        {
+          "kind": "field",
+          "id": "nome_campanha",
+          "label": "Nome da campanha",
+          "type": "string",
+          "required": true,
+          "aliases": [
+            "nome da campanha",
+            "nome",
+            "campanha"
+          ],
+          "validation": {
+            "min_length": 3,
+            "max_length": 80
+          },
+          "help": {
+            "why": "Usamos o nome para identificar a campanha nos relatórios e contratos.",
+            "example": "Verão Solar 2027"
+          }
+        },
+        {
+          "kind": "field",
+          "id": "marca",
+          "label": "Marca anunciante",
+          "type": "string",
+          "required": true,
+          "aliases": [
+            "marca",
+            "anunciante",
+            "cliente"
+          ],
+          "validation": {
+            "min_length": 2,
+            "max_length": 60
+          },
+          "help": {
+            "why": "A marca define as regras de publicidade e o contrato com os influenciadores.",
+            "example": "Solar Cosméticos"
+          }
+        },
+        {
+          "kind": "field",
+          "id": "produto",
+          "label": "Produto ou serviço divulgado",
+          "type": "string",
+          "aliases": [
+            "produto",
+            "serviço"
+          ],
+          "help": {
+            "example": "Protetor solar FPS 50 toque seco"
+          }
+        },
+        {
+          "kind": "field",
+          "id": "objetivo",
+          "label": "Objetivo principal",
+          "type": "enum",
+          "required": true,
+          "aliases": [
+            "objetivo",
+            "objetivo da campanha",
+            "meta"
+          ],
+          "options": [
+            {
+              "value": "awareness",
+              "label": "Reconhecimento de marca",
+              "aliases": [
+                "awareness",
+                "reconhecimento",
+                "alcance"
+              ]
+            },
+            {
+              "value": "consideracao",
+              "label": "Consideração",
+              "aliases": [
+                "consideração",
+                "engajamento"
+              ]
+            },
+            {
+              "value": "conversao",
+              "label": "Conversão",
+              "aliases": [
+                "conversão",
+                "vendas",
+                "venda"
+              ]
+            },
+            {
+              "value": "lancamento",
+              "label": "Lançamento",
+              "aliases": [
+                "lançamento",
+                "lancar produto"
+              ]
+            }
+          ],
+          "help": {
+            "why": "O objetivo define quais métricas vamos acompanhar e como escolher os influenciadores.",
+            "options_explained": {
+              "awareness": "Fazer o máximo de pessoas conhecerem a marca; medido por alcance e impressões.",
+              "consideracao": "Fazer o público interagir e pesquisar a marca; medido por engajamento e cliques.",
+              "conversao": "Gerar vendas ou cadastros; medido por custo por aquisição (CPA).",
+              "lancamento": "Apresentar um produto novo, combinando alcance e conversão."
+            }
+          }
+        },
+        {
+          "kind": "field",
+          "id": "meta_cpa",
+          "label": "Meta de custo por aquisição (CPA)",
+          "type": "money",
+          "required_if": {
+            "==": [
+              {
+                "var": "objetivo"
+              },
+              "conversao"
+            ]
+          },
+          "visible_if": {
+            "==": [
+              {
+                "var": "objetivo"
+              },
+              "conversao"
+            ]
+          },
+          "aliases": [
+            "cpa",
+            "meta de cpa",
+            "custo por aquisição"
+          ],
+          "validation": {
+            "min": 0.01
+          },
+          "help": {
+            "why": "Em campanhas de conversão, o CPA é o critério para avaliar o resultado.",
+            "example": "R$ 35,00"
+          }
+        },
+        {
+          "kind": "group",
+          "id": "periodo",
+          "label": "Período da campanha",
+          "aliases": [
+            "período",
+            "datas"
+          ],
+          "children": [
+            {
+              "kind": "field",
+              "id": "data_inicio",
+              "label": "Data de início",
+              "type": "date",
+              "required": true,
+              "aliases": [
+                "início",
+                "data de início",
+                "começa"
+              ],
+              "help": {
+                "format": "dd/mm/aaaa",
+                "example": "01/12/2026"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "data_fim",
+              "label": "Data de término",
+              "type": "date",
+              "required": true,
+              "aliases": [
+                "fim",
+                "término",
+                "data de término",
+                "termina"
+              ],
+              "validation": {
+                "rules": [
+                  {
+                    "logic": {
+                      "or": [
+                        {
+                          "!": {
+                            "var": "$item.data_inicio"
+                          }
+                        },
+                        {
+                          ">": [
+                            {
+                              "var": "$value"
+                            },
+                            {
+                              "var": "$item.data_inicio"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "message": "o término precisa ser depois do início"
+                  }
+                ]
+              },
+              "help": {
+                "format": "dd/mm/aaaa",
+                "example": "28/02/2027"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "orcamento_total",
+          "label": "Orçamento total",
+          "type": "money",
+          "required": true,
+          "aliases": [
+            "orçamento",
+            "orçamento total",
+            "verba",
+            "verba total",
+            "budget"
+          ],
+          "validation": {
+            "min": 1000
+          },
+          "help": {
+            "why": "O orçamento limita a soma dos cachês e define a exigência de influenciadores de maior alcance.",
+            "example": "R$ 150.000,00",
+            "privacy": "O valor é visto apenas pelo time interno de campanhas."
+          }
+        },
+        {
+          "kind": "field",
+          "id": "publico_alvo",
+          "label": "Público-alvo",
+          "type": "array",
+          "item_type": "string",
+          "required": true,
+          "aliases": [
+            "público",
+            "público-alvo",
+            "publico alvo",
+            "audiência"
+          ],
+          "validation": {
+            "min_items": 1,
+            "max_items": 5,
+            "unique": true
+          },
+          "help": {
+            "why": "O público orienta a escolha dos influenciadores e da mídia.",
+            "example": "mulheres 25-34, praticantes de esporte, classe B",
+            "format": "lista separada por vírgulas (até 5)"
+          }
+        },
+        {
+          "kind": "field",
+          "id": "regioes",
+          "label": "Regiões",
+          "type": "array",
+          "item_type": "enum",
+          "aliases": [
+            "regiões",
+            "região"
+          ],
+          "options": [
+            "norte",
+            "nordeste",
+            "centro_oeste",
+            "sudeste",
+            "sul",
+            "nacional"
+          ],
+          "validation": {
+            "min_items": 1,
+            "max_items": 6
+          }
+        },
+        {
+          "kind": "field",
+          "id": "tom_de_voz",
+          "label": "Tom de voz",
+          "type": "enum",
+          "aliases": [
+            "tom",
+            "tom de voz"
+          ],
+          "options": [
+            "descontraido",
+            "inspirador",
+            "tecnico",
+            "humoristico"
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "kpis",
+          "label": "KPIs acompanhados",
+          "type": "array",
+          "item_type": "enum",
+          "aliases": [
+            "kpis",
+            "métricas"
+          ],
+          "options": [
+            "alcance",
+            "impressoes",
+            "engajamento",
+            "cliques",
+            "vendas",
+            "cadastros"
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "concorrentes",
+          "label": "Marcas concorrentes a evitar",
+          "type": "array",
+          "item_type": "string",
+          "aliases": [
+            "concorrentes"
+          ],
+          "validation": {
+            "max_items": 10
+          }
+        },
+        {
+          "kind": "field",
+          "id": "observacoes",
+          "label": "Observações",
+          "type": "string",
+          "aliases": [
+            "observações",
+            "obs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "influencia",
+      "label": "Influenciadores",
+      "aliases": [
+        "influenciadores",
+        "influencers",
+        "bloco de influenciadores"
+      ],
+      "children": [
+        {
+          "kind": "field",
+          "id": "usa_influenciadores",
+          "label": "A campanha vai usar influenciadores?",
+          "type": "boolean",
+          "required": true,
+          "aliases": [
+            "usa influenciadores",
+            "usar influenciadores",
+            "uso de influenciadores"
+          ],
+          "help": {
+            "why": "Se sim, vamos cadastrar cada influenciador, suas redes e o tipo de contrato."
+          }
+        },
+        {
+          "kind": "repeatable_group",
+          "id": "influenciadores",
+          "label": "Influenciadores",
+          "item_name": "influenciador",
+          "aliases": [
+            "influenciador",
+            "influenciadora",
+            "influenciadores",
+            "influencer"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "usa_influenciadores"
+              },
+              true
+            ]
+          },
+          "min_items": 1,
+          "max_items": 20,
+          "item_label": "{{nome}}",
+          "ask_first": "Vamos cadastrar os influenciadores. Qual o nome do primeiro? (pode mandar vários de uma vez, com as redes)",
+          "ask_more": "Tem mais algum influenciador?",
+          "group_rules": [
+            {
+              "id": "handles_unicos",
+              "type": "unique",
+              "items": "redes[*]",
+              "key": [
+                "plataforma",
+                "handle"
+              ],
+              "message": "Esse perfil já está na campanha."
+            },
+            {
+              "id": "cache_no_orcamento",
+              "type": "sum_lte",
+              "field": "cache",
+              "max": {
+                "var": "$root.orcamento_total"
+              },
+              "message": "Os cachês somados passam do orçamento."
+            },
+            {
+              "id": "um_grande_se_orcamento_alto",
+              "type": "min_count_where",
+              "min": 1,
+              "when": {
+                ">": [
+                  {
+                    "var": "$root.orcamento_total"
+                  },
+                  200000
+                ]
+              },
+              "where": {
+                "some": [
+                  {
+                    "var": "redes"
+                  },
+                  {
+                    ">=": [
+                      {
+                        "var": "seguidores"
+                      },
+                      100000
+                    ]
+                  }
+                ]
+              },
+              "message": "Com orçamento acima de R$ 200 mil, inclua ao menos 1 influenciador com 100 mil seguidores ou mais."
+            }
+          ],
+          "fields": [
+            {
+              "kind": "field",
+              "id": "nome",
+              "label": "Nome do influenciador",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "nome"
+              ],
+              "validation": {
+                "min_length": 2,
+                "max_length": 80
+              },
+              "help": {
+                "example": "Maria Souza"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "porte",
+              "label": "Porte",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "porte",
+                "tamanho",
+                "tier"
+              ],
+              "options": [
+                "nano",
+                "micro",
+                "macro",
+                "mega"
+              ],
+              "help": {
+                "why": "O porte orienta a faixa de cachê e as metas de alcance.",
+                "options_explained": {
+                  "nano": "até 10 mil seguidores",
+                  "micro": "10 mil a 100 mil",
+                  "macro": "100 mil a 1 milhão",
+                  "mega": "mais de 1 milhão"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "id": "contrato",
+              "label": "Tipo de contrato",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "contrato",
+                "tipo de contrato",
+                "remuneração"
+              ],
+              "options": [
+                {
+                  "value": "permuta",
+                  "label": "permuta",
+                  "aliases": [
+                    "troca",
+                    "permuta de produtos"
+                  ]
+                },
+                {
+                  "value": "cache",
+                  "label": "cachê",
+                  "aliases": [
+                    "cache",
+                    "cachê fixo",
+                    "pagamento fixo"
+                  ]
+                },
+                {
+                  "value": "comissao",
+                  "label": "comissão",
+                  "aliases": [
+                    "comissao",
+                    "comissão por venda",
+                    "afiliado"
+                  ]
+                }
+              ],
+              "help": {
+                "why": "O tipo de contrato define o que precisamos saber: valor do cachê, percentual de comissão ou o que será trocado.",
+                "options_explained": {
+                  "permuta": "o influenciador recebe produtos ou serviços",
+                  "cache": "valor fixo pago pela entrega",
+                  "comissao": "percentual sobre as vendas feitas com cupom"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "id": "cache",
+              "label": "Valor do cachê",
+              "type": "money",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.contrato"
+                  },
+                  "cache"
+                ]
+              },
+              "aliases": [
+                "cachê",
+                "valor do cachê",
+                "cache"
+              ],
+              "validation": {
+                "min": 1
+              },
+              "help": {
+                "why": "Somamos os cachês para garantir que caibam no orçamento.",
+                "example": "R$ 8.000,00",
+                "privacy": "Valores de cachê são confidenciais e não aparecem para outros influenciadores."
+              }
+            },
+            {
+              "kind": "field",
+              "id": "percentual_comissao",
+              "label": "Percentual de comissão",
+              "type": "number",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.contrato"
+                  },
+                  "comissao"
+                ]
+              },
+              "aliases": [
+                "percentual",
+                "comissão",
+                "percentual de comissão",
+                "%"
+              ],
+              "validation": {
+                "min": 1,
+                "max": 50
+              },
+              "help": {
+                "why": "O percentual é aplicado sobre as vendas atribuídas aos cupons do influenciador.",
+                "example": "10",
+                "format": "número de 1 a 50"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "descricao_permuta",
+              "label": "O que será oferecido na permuta",
+              "type": "string",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.contrato"
+                  },
+                  "permuta"
+                ]
+              },
+              "aliases": [
+                "permuta",
+                "o que será trocado"
+              ],
+              "help": {
+                "example": "kit com 3 protetores e 1 bolsa térmica"
+              }
+            },
+            {
+              "kind": "field",
+              "id": "email_contato",
+              "label": "E-mail de contato",
+              "type": "email",
+              "aliases": [
+                "email",
+                "e-mail"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "telefone_contato",
+              "label": "Telefone de contato",
+              "type": "phone_br",
+              "aliases": [
+                "telefone",
+                "whatsapp"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "exclusividade",
+              "label": "Exige exclusividade de categoria?",
+              "type": "boolean",
+              "aliases": [
+                "exclusividade"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "exclusividade_dias",
+              "label": "Dias de exclusividade",
+              "type": "number",
+              "required": true,
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.exclusividade"
+                  },
+                  true
+                ]
+              },
+              "aliases": [
+                "dias de exclusividade"
+              ],
+              "validation": {
+                "integer": true,
+                "min": 1,
+                "max": 365
+              }
+            },
+            {
+              "kind": "repeatable_group",
+              "id": "redes",
+              "label": "Redes sociais",
+              "item_name": "rede",
+              "aliases": [
+                "rede",
+                "redes",
+                "rede social",
+                "redes sociais",
+                "perfil"
+              ],
+              "min_items": 1,
+              "max_items": 8,
+              "item_label": "{{plataforma}} {{handle}}",
+              "ask_first": "Quais redes sociais {{nome}} vai usar? Me diga a plataforma e o link do perfil.",
+              "ask_more": "Tem mais alguma rede de {{nome}}?",
+              "fields": [
+                {
+                  "kind": "field",
+                  "id": "plataforma",
+                  "label": "Plataforma",
+                  "type": "enum",
+                  "required": true,
+                  "aliases": [
+                    "plataforma",
+                    "rede"
+                  ],
+                  "options": [
+                    {
+                      "value": "instagram",
+                      "label": "instagram",
+                      "aliases": [
+                        "insta",
+                        "ig"
+                      ]
+                    },
+                    {
+                      "value": "tiktok",
+                      "label": "tiktok",
+                      "aliases": [
+                        "tik tok"
+                      ]
+                    },
+                    {
+                      "value": "youtube",
+                      "label": "youtube",
+                      "aliases": [
+                        "yt"
+                      ]
+                    },
+                    {
+                      "value": "x",
+                      "label": "x",
+                      "aliases": [
+                        "twitter"
+                      ]
+                    },
+                    {
+                      "value": "twitch",
+                      "label": "twitch"
+                    },
+                    {
+                      "value": "kwai",
+                      "label": "kwai"
+                    }
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "url",
+                  "label": "Link do perfil",
+                  "type": "url",
+                  "required": true,
+                  "aliases": [
+                    "url",
+                    "link",
+                    "link do perfil",
+                    "endereço"
+                  ],
+                  "validation": {
+                    "cross": {
+                      "name": "host_by_platform",
+                      "args": {
+                        "platform_field": "plataforma",
+                        "handle_field": "handle"
+                      }
+                    }
+                  },
+                  "help": {
+                    "why": "Usamos o link para conferir o perfil e evitar perfis duplicados na campanha.",
+                    "example": "https://instagram.com/mariasouza",
+                    "format": "link https do perfil (não de um post)"
+                  }
+                },
+                {
+                  "kind": "field",
+                  "id": "handle",
+                  "label": "Perfil (@)",
+                  "type": "string",
+                  "computed": true
+                },
+                {
+                  "kind": "field",
+                  "id": "seguidores",
+                  "label": "Número de seguidores",
+                  "type": "number",
+                  "required": true,
+                  "aliases": [
+                    "seguidores",
+                    "número de seguidores",
+                    "followers"
+                  ],
+                  "validation": {
+                    "integer": true,
+                    "min": 0
+                  },
+                  "help": {
+                    "why": "Os seguidores indicam o alcance potencial e entram na regra que exige ao menos um influenciador grande em campanhas acima de R$ 200 mil.",
+                    "example": "120 mil",
+                    "where_to_find": "No perfil da rede, logo abaixo do nome."
+                  }
+                },
+                {
+                  "kind": "field",
+                  "id": "entregaveis",
+                  "label": "Entregáveis",
+                  "type": "array",
+                  "item_type": "enum",
+                  "required": true,
+                  "aliases": [
+                    "entregáveis",
+                    "entregas",
+                    "formatos"
+                  ],
+                  "options": [
+                    "post",
+                    "story",
+                    "reels",
+                    "video",
+                    "live"
+                  ],
+                  "validation": {
+                    "min_items": 1,
+                    "unique": true
+                  },
+                  "help": {
+                    "why": "Os entregáveis definem o que o influenciador vai publicar e entram no contrato.",
+                    "example": "post, story e reels"
+                  }
+                },
+                {
+                  "kind": "field",
+                  "id": "canal_verificado",
+                  "label": "O canal é verificado?",
+                  "type": "boolean",
+                  "required": true,
+                  "visible_if": {
+                    "==": [
+                      {
+                        "var": "$item.plataforma"
+                      },
+                      "youtube"
+                    ]
+                  },
+                  "aliases": [
+                    "verificado",
+                    "canal verificado"
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "engajamento_percentual",
+                  "label": "Taxa de engajamento (%)",
+                  "type": "number",
+                  "aliases": [
+                    "engajamento"
+                  ],
+                  "validation": {
+                    "min": 0,
+                    "max": 100
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "repeatable_group",
+              "id": "cupons",
+              "label": "Cupons de desconto",
+              "item_name": "cupom",
+              "aliases": [
+                "cupom",
+                "cupons"
+              ],
+              "visible_if": {
+                "==": [
+                  {
+                    "var": "$item.contrato"
+                  },
+                  "comissao"
+                ]
+              },
+              "min_items": 0,
+              "max_items": 5,
+              "item_label": "{{codigo}}",
+              "ask_first": "{{nome}} terá cupom de desconto? Se sim, me passe o código, o desconto (%) e a validade.",
+              "ask_more": "Mais algum cupom para {{nome}}?",
+              "group_rules": [
+                {
+                  "id": "codigos_unicos",
+                  "type": "unique",
+                  "key": [
+                    "codigo"
+                  ],
+                  "message": "Os códigos de cupom precisam ser diferentes."
+                }
+              ],
+              "fields": [
+                {
+                  "kind": "field",
+                  "id": "codigo",
+                  "label": "Código do cupom",
+                  "type": "string",
+                  "required": true,
+                  "aliases": [
+                    "código",
+                    "codigo",
+                    "cupom"
+                  ],
+                  "validation": {
+                    "uppercase": true,
+                    "pattern": "^[A-Z0-9]{4,15}$",
+                    "pattern_message": "use de 4 a 15 letras ou números, sem espaços"
+                  },
+                  "help": {
+                    "example": "MARIA10"
+                  }
+                },
+                {
+                  "kind": "field",
+                  "id": "desconto_percentual",
+                  "label": "Desconto (%)",
+                  "type": "number",
+                  "required": true,
+                  "aliases": [
+                    "desconto",
+                    "% de desconto"
+                  ],
+                  "validation": {
+                    "min": 1,
+                    "max": 90
+                  }
+                },
+                {
+                  "kind": "field",
+                  "id": "validade",
+                  "label": "Validade do cupom",
+                  "type": "date",
+                  "required": true,
+                  "aliases": [
+                    "validade",
+                    "vence"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midia",
+      "label": "Mídia paga",
+      "aliases": [
+        "mídia",
+        "mídia paga",
+        "anúncios",
+        "ads"
+      ],
+      "children": [
+        {
+          "kind": "field",
+          "id": "usa_midia_paga",
+          "label": "A campanha terá mídia paga (anúncios)?",
+          "type": "boolean",
+          "required": true,
+          "aliases": [
+            "mídia paga",
+            "usa mídia paga",
+            "anúncios"
+          ]
+        },
+        {
+          "kind": "repeatable_group",
+          "id": "canais_pagos",
+          "label": "Canais de mídia paga",
+          "item_name": "canal",
+          "aliases": [
+            "canal",
+            "canais",
+            "canais pagos"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "usa_midia_paga"
+              },
+              true
+            ]
+          },
+          "min_items": 1,
+          "max_items": 6,
+          "item_label": "{{canal}}",
+          "ask_first": "Em quais canais vamos anunciar? Comece pelo primeiro.",
+          "ask_more": "Mais algum canal de mídia paga?",
+          "group_rules": [
+            {
+              "id": "canal_unico",
+              "type": "unique",
+              "key": [
+                "canal"
+              ],
+              "message": "Cada canal só pode aparecer uma vez."
+            }
+          ],
+          "fields": [
+            {
+              "kind": "field",
+              "id": "canal",
+              "label": "Canal",
+              "type": "enum",
+              "required": true,
+              "aliases": [
+                "canal"
+              ],
+              "options": [
+                {
+                  "value": "meta_ads",
+                  "label": "Meta Ads",
+                  "aliases": [
+                    "meta",
+                    "facebook ads",
+                    "instagram ads"
+                  ]
+                },
+                {
+                  "value": "google_ads",
+                  "label": "Google Ads",
+                  "aliases": [
+                    "google"
+                  ]
+                },
+                {
+                  "value": "tiktok_ads",
+                  "label": "TikTok Ads"
+                },
+                {
+                  "value": "youtube_ads",
+                  "label": "YouTube Ads"
+                },
+                {
+                  "value": "programatica",
+                  "label": "Programática",
+                  "aliases": [
+                    "programatica"
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "verba",
+              "label": "Verba do canal",
+              "type": "money",
+              "required": true,
+              "aliases": [
+                "verba do canal"
+              ],
+              "validation": {
+                "min": 100
+              }
+            },
+            {
+              "kind": "field",
+              "id": "segmentacao",
+              "label": "Segmentação",
+              "type": "string",
+              "aliases": [
+                "segmentação"
+              ]
+            },
+            {
+              "kind": "repeatable_group",
+              "id": "criativos",
+              "label": "Criativos",
+              "item_name": "criativo",
+              "aliases": [
+                "criativo",
+                "criativos",
+                "peça"
+              ],
+              "min_items": 1,
+              "max_items": 10,
+              "item_label": "{{formato}}",
+              "ask_first": "Quais criativos teremos em {{canal}}? Formato e link de cada um.",
+              "ask_more": "Mais algum criativo para {{canal}}?",
+              "fields": [
+                {
+                  "kind": "field",
+                  "id": "formato",
+                  "label": "Formato",
+                  "type": "enum",
+                  "required": true,
+                  "aliases": [
+                    "formato"
+                  ],
+                  "options": [
+                    "imagem",
+                    "video",
+                    "carrossel",
+                    "texto"
+                  ]
+                },
+                {
+                  "kind": "field",
+                  "id": "link",
+                  "label": "Link do criativo",
+                  "type": "url",
+                  "required": true,
+                  "aliases": [
+                    "link"
+                  ],
+                  "validation": {
+                    "cross": "https_url"
+                  },
+                  "help": {
+                    "example": "https://drive.example.com/criativos/banner-01.png",
+                    "format": "link https"
+                  }
+                },
+                {
+                  "kind": "field",
+                  "id": "aprovado",
+                  "label": "O criativo já está aprovado?",
+                  "type": "boolean",
+                  "required": true,
+                  "aliases": [
+                    "aprovado"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aprovacao",
+      "label": "Responsável e aprovação",
+      "aliases": [
+        "aprovação",
+        "responsável",
+        "contato"
+      ],
+      "children": [
+        {
+          "kind": "group",
+          "id": "responsavel",
+          "label": "Responsável pelo briefing",
+          "aliases": [
+            "responsável"
+          ],
+          "children": [
+            {
+              "kind": "field",
+              "id": "nome",
+              "label": "Nome do responsável",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "nome do responsável"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "email",
+              "label": "E-mail do responsável",
+              "type": "email",
+              "required": true,
+              "aliases": [
+                "e-mail",
+                "email"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "telefone",
+              "label": "Telefone do responsável",
+              "type": "phone_br",
+              "required": true,
+              "aliases": [
+                "telefone",
+                "celular",
+                "whatsapp"
+              ],
+              "help": {
+                "format": "DDD + número",
+                "example": "(11) 98765-4321"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "usa_agencia",
+          "label": "Há agência envolvida?",
+          "type": "boolean",
+          "required": true,
+          "aliases": [
+            "agência",
+            "usa agência"
+          ]
+        },
+        {
+          "kind": "group",
+          "id": "agencia",
+          "label": "Agência",
+          "aliases": [
+            "dados da agência"
+          ],
+          "visible_if": {
+            "==": [
+              {
+                "var": "usa_agencia"
+              },
+              true
+            ]
+          },
+          "children": [
+            {
+              "kind": "field",
+              "id": "razao_social",
+              "label": "Razão social da agência",
+              "type": "string",
+              "required": true,
+              "aliases": [
+                "razão social"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "cnpj",
+              "label": "CNPJ da agência",
+              "type": "cnpj",
+              "required": true,
+              "aliases": [
+                "cnpj"
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "email",
+              "label": "E-mail da agência",
+              "type": "email",
+              "aliases": [
+                "e-mail da agência"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

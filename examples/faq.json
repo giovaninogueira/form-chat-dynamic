@@ -1,0 +1,32 @@
+[
+  {
+    "id": "prazo_analise",
+    "question": "Qual o prazo de análise?",
+    "answer": "A análise leva até 5 dias úteis para solicitações de crédito e até 2 dias úteis para briefings de campanha, contados a partir do envio com todos os documentos.",
+    "keywords": ["prazo", "demora", "quanto tempo", "analise", "retorno", "resposta"]
+  },
+  {
+    "id": "taxas",
+    "question": "Quais são as taxas de juros?",
+    "answer": "As taxas são definidas na análise de crédito, conforme perfil, prazo e garantias. A proposta com a taxa final (CET) é enviada junto com o resultado da análise.",
+    "keywords": ["taxa", "taxas", "juros", "cet", "custo efetivo"]
+  },
+  {
+    "id": "retencao_dados",
+    "question": "Por quanto tempo vocês guardam meus dados?",
+    "answer": "Os dados são retidos por 5 anos após o encerramento da relação, por exigência regulatória, e usados apenas para análise e formalização. Você pode solicitar acesso, correção ou exclusão pelo canal de privacidade.",
+    "keywords": ["dados", "retencao", "guardam", "lgpd", "privacidade", "armazenam", "excluir meus dados"]
+  },
+  {
+    "id": "documentos_aceitos",
+    "question": "Quais documentos são aceitos?",
+    "answer": "Aceitamos links https para PDF ou imagem de: documento de identidade, comprovante de endereço, comprovante de renda (PF), contrato social e cartão CNPJ (PJ/MEI) e balanço quando exigido. Até 5 links.",
+    "keywords": ["documento", "documentos", "aceitos", "pdf", "comprovante", "anexo", "anexar"]
+  },
+  {
+    "id": "falar_humano",
+    "question": "Como falo com um atendente humano?",
+    "answer": "Você pode falar com um atendente pelo e-mail atendimento@exemplo.com.br ou pelo telefone 0800 000 0000, de segunda a sexta, das 9h às 18h. Suas respostas ficam salvas.",
+    "keywords": ["humano", "atendente", "pessoa", "falar com alguem", "suporte", "ajuda humana"]
+  }
+]

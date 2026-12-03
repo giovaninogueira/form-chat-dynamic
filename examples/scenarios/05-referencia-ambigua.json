@@ -1,0 +1,38 @@
+{
+  "name": "'Troca o instagram' com 2 candidatos: pergunta qual, nunca chuta",
+  "schema": "campanha-influenciadores",
+  "steps": [
+    {
+      "prefix": "campanha_ate_influenciadores"
+    },
+    {
+      "user": "João (micro, cachê 5000) com instagram https://instagram.com/joao e Maria (nano, permuta) com instagram https://instagram.com/maria"
+    },
+    {
+      "user": "troca o instagram para https://instagram.com/maria.souza",
+      "expect": {
+        "kind": "clarify",
+        "pending": "clarify",
+        "unchanged": true,
+        "contains": [
+          "Qual delas?",
+          "João › instagram @joao",
+          "Maria › instagram @maria"
+        ]
+      }
+    },
+    {
+      "user": "o da Maria",
+      "expect": {
+        "intent": "edit",
+        "pending": null,
+        "values": {
+          "influenciadores[1].redes[0].url": "https://instagram.com/maria.souza",
+          "influenciadores[1].redes[0].handle": "@maria.souza",
+          "influenciadores[0].redes[0].url": "https://instagram.com/joao"
+        },
+        "contains": "Atualizei Link do perfil (Maria › instagram @maria): de https://instagram.com/maria para https://instagram.com/maria.souza"
+      }
+    }
+  ]
+}
